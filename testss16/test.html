@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+    <link rel="stylesheet" href="./index.css" />
+</head>
+
+<body>
+    <div class="container">
+        <h1>📝 Todo List</h1>
+
+        <div class="input-row">
+            <input type="text" id="taskInput" placeholder="Nhập công việc..." />
+            <button>Thêm</button>
+        </div>
+
+        <ul id="taskList">
+            <li>Quét nhà</li>
+            <li>Giặt quần áo</li>
+        </ul>
+    </div>
+    <script>
+        let taskInput = document.getElementById("taskInput");
+        let taskList = document.getElementById("taskList");
+        let addBtn = document.querySelector(".input-row button");
+        let tasks = ["Quét nhà", "Giặt quần áo"];
+        function renderTasks() {
+            taskList.innerHTML = "";
+            for (let i = 0; i < tasks.length; i++) {
+                let li = document.createElement("li");
+                li.innerText = tasks[i];
+                taskList.appendChild(li);
+            }
+        }
+        renderTasks();
+        addBtn.onclick = function () {
+            let newValue = taskInput.value;
+
+            if (newValue === "") {
+                alert("Vui lòng nhập tên công việc!");
+                return;
+            }
+        };
+    </script>
+</body>
+
+</html>
